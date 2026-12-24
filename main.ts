@@ -1,8 +1,8 @@
 const fs = require("fs");
-const [file] = fs.readdirSync("/input");
-const lines = fs.readFileSync("/input/" + file, "utf8").split("\n");
+const [path] = fs.globSync("/input/*");
+const lines = fs.readFileSync(path, "utf8").split("\n");
 if (!lines.at(-1)) lines.pop();
 fs.writeFileSync(
-  "/output/" + file.replace(".in", ".out"),
+  path.replace(/in/g, "out"),
   lines.map(line => [...line].reverse().join("") + "\n").join("")
 );
